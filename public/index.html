@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarNow_GmbH</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Box Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <script src="js/theme.js"></script>
+</head>
+
+<body>
+    <!-- Cinematic Intro Splash Screen -->
+    <div id="introSplash" class="intro-splash" aria-hidden="true">
+        <div class="intro-dark-vignette"></div>
+        <div class="intro-ambient-glow"></div>
+        <div class="intro-light-sweep"></div>
+        <div class="intro-center" id="introCenter">
+            <!-- Mercedes-Benz DIGITAL LIGHT / AMG Welcome Sequence -->
+            <div class="mb-headlights" aria-hidden="true">
+                <!-- Left Headlight -->
+                <div class="mb-lamp mb-lamp-left">
+                    <div class="mb-beam-flare"></div>
+                    <svg class="mb-torch-svg" viewBox="0 0 220 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Upper Mercedes Eyebrow Torch DRL -->
+                        <path class="mb-drl-path" d="M18 46 C48 16, 128 12, 206 20" stroke="url(#mbIce)" stroke-width="4.5" stroke-linecap="round"/>
+                        <!-- Lower AMG Fang / Accent Blade -->
+                        <path class="mb-drl-sub" d="M36 56 C78 58, 146 56, 202 44" stroke="url(#mbBlue)" stroke-width="2.5" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="mbIce" x1="18" y1="46" x2="206" y2="20" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38BDF8"/>
+                                <stop offset="45%" stop-color="#FFFFFF"/>
+                                <stop offset="100%" stop-color="#E0F2FE"/>
+                            </linearGradient>
+                            <linearGradient id="mbBlue" x1="36" y1="56" x2="202" y2="44" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.2"/>
+                                <stop offset="50%" stop-color="#7DD3FC"/>
+                                <stop offset="100%" stop-color="#FFFFFF"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="mb-internals">
+                        <div class="mb-digital-dots">
+                            <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span>
+                            <span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
+                        </div>
+                        <div class="mb-projectors">
+                            <span class="mb-lens"></span>
+                            <span class="mb-lens main-lens"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Mercedes-Benz Star Crest -->
+                <div class="mb-star-crest">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="32" cy="32" r="28" stroke="#E2E8F0" stroke-width="2.5"/>
+                        <circle cx="32" cy="32" r="24" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                        <path d="M32 6 L35.5 29.5 L54.5 45 L32 34.5 L9.5 45 L28.5 29.5 Z" fill="#F8FAFC"/>
+                    </svg>
+                </div>
+
+                <!-- Right Headlight (Mirrored) -->
+                <div class="mb-lamp mb-lamp-right">
+                    <div class="mb-beam-flare"></div>
+                    <svg class="mb-torch-svg" viewBox="0 0 220 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path class="mb-drl-path" d="M18 46 C48 16, 128 12, 206 20" stroke="url(#mbIceR)" stroke-width="4.5" stroke-linecap="round"/>
+                        <path class="mb-drl-sub" d="M36 56 C78 58, 146 56, 202 44" stroke="url(#mbBlueR)" stroke-width="2.5" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="mbIceR" x1="18" y1="46" x2="206" y2="20" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38BDF8"/>
+                                <stop offset="45%" stop-color="#FFFFFF"/>
+                                <stop offset="100%" stop-color="#E0F2FE"/>
+                            </linearGradient>
+                            <linearGradient id="mbBlueR" x1="36" y1="56" x2="202" y2="44" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.2"/>
+                                <stop offset="50%" stop-color="#7DD3FC"/>
+                                <stop offset="100%" stop-color="#FFFFFF"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="mb-internals">
+                        <div class="mb-digital-dots">
+                            <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span>
+                            <span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
+                        </div>
+                        <div class="mb-projectors">
+                            <span class="mb-lens"></span>
+                            <span class="mb-lens main-lens"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-tag">PERFORMANCE &amp; LUXURY &amp; Everything</div>
+            <div class="intro-brand">Car<span>Now</span></div>
+            <div class="intro-beam-line"></div>
+            <div class="intro-credit">made by <span>Mataal Din</span></div>
+        </div>
+
+        <!-- Rapid-Fire Luxury Car Brand Logos Blitz (triggers at end of intro) -->
+        <div id="brandsBlitzOverlay" class="brands-blitz-overlay" aria-hidden="true">
+            <div id="brandsBlitzWall" class="brands-blitz-wall"></div>
+            <div id="brandsBlitzStage" class="brands-blitz-stage"></div>
+        </div>
+
+        <button type="button" id="skipIntroBtn" class="skip-intro-btn">Skip Intro if u are a boring<i class="bx bx-chevrons-right"></i></button>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <!-- Nav -->
+        <div class="nav">
+            <!-- Menu Icon -->
+            <div class="menu-icon">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+            <!-- Logo -->
+            <a href="#" class="logo">Car <span>Now</span></a>
+            <!-- Nav Links -->
+            <div class="nav-links">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#rentals" class="nav-link">Rentals</a>
+                <a href="#team" class="nav-link">Team</a>
+                <a href="#faq" class="nav-link">Faq</a>
+                <a href="#blog" class="nav-link">Blog</a>
+                <a href="#" class="nav-link">Contact</a>
+            </div>
+            <!-- Right Nav -->
+            <div class="right-nav">
+                <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Dark Mode" title="Switch to Sport Night Mode">
+                    <i class="bx bx-moon"></i>
+                    <span class="theme-label">Night</span>
+                </button>
+                <i class="bx bx-search search-icon"></i>
+                <!-- Search input box -->
+                <div class="search-box container">
+                    <input type="search" name="search" id="search" placeholder="Search here...">
+                </div>
+                <!-- Login and Sign Up Buttons -->
+                <div class="login-btn">
+                    <span>Login</span>
+                </div>
+                <div class="sign-up-btn">
+                    <span>Sign Up</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home -->
+    <section class="home" id="home">
+        <div class="home-container container">
+
+            <!-- Home form -->
+            <form action="" class="home-form">
+                <h2>Find your perfect <span>rental car today</span></h2>
+                <select name="car" id="cars">
+                    <option value="">Select Car Type</option>
+                    <option value="sedan">Sedan</option>
+                    <option value="suv">SUV</option>
+                    <option value="kombi">Kombi</option>
+                    <option value="cabrio">Cabrio</option>
+                    <option value="coupe">Coupe</option>
+                </select>
+                <input type="date" name="pickup" id="pickup">
+                <input type="date" name="return" id="return">
+                <input type="text" name="location" id="location" placeholder="Location">
+                <input type="submit" value="Search" class="home-form-btn">
+            </form>
+
+            <!-- Home Image -->
+            <img src="images/rental-8.png" alt="Featured Rental Car" class="home-img">
+
+        </div>
+    </section>
+
+    <!-- Rentals -->
+    <section class="rentals" id="rentals">
+        <!-- Heading -->
+        <div class="heading">
+            <span>Exclusive Fleet</span>
+            <h2>Performance &amp; Luxury Fleet <br>Experience the Thrill of the Road</h2>
+        </div>
+
+        <!-- Rental Container -->
+        <div class="rental-container container" id="rentalCardsContainer">
+            <!-- Loaded dynamically from SQLite Database -->
+        </div>
+    </section>
+    <!--Team section-->
+    <section class="team" id="team">
+        <div class="heading">
+            <span>Our Experts</span>
+            <h2>Meet our Rental Specialists</h2>
+        </div>
+
+        <div class="team-container container">
+            <div class="team-box">
+                <img src="images/team-1.jpg" class="team-img" alt="Mataal Din, CEO & Founder">
+                <div class="team-data">
+                    <h3>Mataal Din</h3>
+                    <span>CEO & Founder</span>
+                    <div class="team-social">
+                        <a href="#"><i class="bx bxl-facebook"></i></a>
+                        <a href="#"><i class="bx bxl-twitter"></i></a>
+                        <a href="#"><i class="bx bxl-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-box">
+                <img src="images/team-2.jpg" class="team-img" alt="Name, Rental Manager">
+                <div class="team-data">
+                    <h3>Name</h3>
+                    <span>Rental Manager</span>
+                    <div class="team-social">
+                        <a href="#"><i class="bx bxl-facebook"></i></a>
+                        <a href="#"><i class="bx bxl-twitter"></i></a>
+                        <a href="#"><i class="bx bxl-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-box">
+                <img src="images/team-3.jpg" class="team-img" alt="Name, Customer Service Agent">
+                <div class="team-data">
+                    <h3>Name</h3>
+                    <span>Customer Service Agent</span>
+                    <div class="team-social">
+                        <a href="#"><i class="bx bxl-facebook"></i></a>
+                        <a href="#"><i class="bx bxl-twitter"></i></a>
+                        <a href="#"><i class="bx bxl-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-box">
+                <img src="images/team-4.jpg" class="team-img" alt="Name, Fleet Manager">
+                <div class="team-data">
+                    <h3>Name</h3>
+                    <span>Fleet Manager</span>
+                    <div class="team-social">
+                        <a href="#"><i class="bx bxl-facebook"></i></a>
+                        <a href="#"><i class="bx bxl-twitter"></i></a>
+                        <a href="#"><i class="bx bxl-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--FAQ-->
+    <section class="faq" id="faq">
+        <!--Heading-->
+        <div class="heading">
+            <span>FREQUENTLY ASKED</span>
+            <h2>Your Question, Answered.</h2>
+        </div>
+        <!--Faq Container-->
+        <div class="accordion-container container">
+            <!--Accordion Item 1-->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h2 class="accordion-title">How much does it cost to rent a car?</h2>
+                    <i class="bx bx-plus accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <p class="accordion-answer">
+                        Rental prices vary based on car type, duration and season.
+                        Our rates start from $49/day for compact cars and go up to $299/day
+                        for luxury vehicles. Weekly and monthly discounts are available
+                    </p>
+                </div>
+            </div>
+            <!--Accordion Item 2-->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h2 class="accordion-title">What do I need to rent a car?</h2>
+                    <i class="bx bx-plus accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <p class="accordion-answer">
+                        You will need a valid driver license, a credit card in your name
+                        as well as proof of insurance. International renters may need an International
+                        Driving Permit along with their license.
+                    </p>
+                </div>
+            </div>
+            <!--Accordion Item 3-->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h2 class="accordion-title">Can I rent a car for someone else?</h2>
+                    <i class="bx bx-plus accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <p class="accordion-answer">
+                        The person renting the car must be present at pickup with their license
+                        and credit card. However, you can add additional drivers to the rental
+                        agreement for a small fee. The fee depends on the amount of additional drivers.
+                    </p>
+                </div>
+            </div>
+            <!--Accordion Item 4-->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h2 class="accordion-title">What is your cancellation policy?</h2>
+                    <i class="bx bx-plus accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <p class="accordion-answer">
+                        Free cancellation up to 48 hours before pickup. Cancellation within 48 hours may incur a fee.
+                        No shows are charged the full rental amount.
+                    </p>
+                </div>
+            </div>
+            <!--Accordion Item 5-->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h2 class="accordion-title">Is insurance included in the rental?</h2>
+                    <i class="bx bx-plus accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <p class="accordion-answer">
+                        Basic insurance is included in all rentals. Additional coverage options like collision
+                        damage waiver and theft protection are available at checkout.
+                    </p>
+                </div>
+            </div>
+            <!--Accordion Item 6-->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h2 class="accordion-title">Can i return the car to a different location?</h2>
+                    <i class="bx bx-plus accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <p class="accordion-answer">
+                        Yes one way rentals are available between most locations. A one way fee may apply depending
+                        to the distance between pickup and drop-off locations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--Blog-->
+    <section class="blog" id="blog">
+        <!--Heading-->
+        <div class="heading">
+            <span>Our Blog</span>
+            <h2>Blog & News</h2>
+        </div>
+        <div class="blog-container container">
+            <!--Box 1-->
+            <div class="box">
+                <img src="images/blog-1.jpg" alt="">
+                <span>14 Feb 2026</span>
+                <h3>Top Rental Tips for 2026</h3>
+                <p>
+                    Discover the best strategies to save money on car rentals and find
+                    the perfect vehicle for your journey.
+                </p>
+                <a href="#" class="blog-btn">
+                    Read More <i class="bx bx-right-arrow-alt"></i>
+                </a>
+            </div>
+            <!--Box 2-->
+            <div class="box">
+                <img src="images/blog-2.jpg" alt="">
+                <span>26 Jan 2026</span>
+                <h3>Top Rental Tips for 2026</h3>
+                <p>
+                    Discover the best strategies to save money on car rentals and find
+                    the perfect vehicle for your journey.
+                </p>
+                <a href="#" class="blog-btn">
+                    Read More <i class="bx bx-right-arrow-alt"></i>
+                </a>
+            </div>
+            <!--Box 3-->
+            <div class="box">
+                <img src="images/blog-3.jpg" alt="">
+                <span>12 July 2026</span>
+                <h3>Top Rental Tips for 2026</h3>
+                <p>
+                    Discover the best strategies to save money on car rentals and find
+                    the perfect vehicle for your journey.
+                </p>
+                <a href="#" class="blog-btn">
+                    Read More <i class="bx bx-right-arrow-alt"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!--Footer-->
+    <section class="footer">
+        <div class="footer-container container">
+            <div class="footer-box">
+                <a href="#" class="logo">Ride<span>Wave</span></a>
+                <div class="social">
+                    <a href="#"><i class="bx bxl-facebook"></i></a>
+                    <a href="#"><i class="bx bxl-twitter"></i></a>
+                    <a href="#"><i class="bx bxl-instagram"></i></a>
+                    <a href="#"><i class="bx bxl-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-box">
+                <h3>Pages</h3>
+                <a href="#">Home</a>
+                <a href="#">Rentals</a>
+                <a href="#">Locations</a>
+                <a href="#">Deals</a>
+            </div>
+            <div class="footer-box">
+                <h3>Legal</h3>
+                <a href="#">Privacy</a>
+                <a href="#">Refund Policy</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+            <div class="footer-box">
+                <h3>Contact</h3>
+                <p>United States</p>
+                <p>Germany</p>
+                <p>Japan</p>
+            </div>
+        </div>
+    </section>
+    <!--  Copyright  -->
+      <div class="copyright">
+        <p>&#169; CarNow 2026</p>
+      </div>
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeLogin"><i class="bx bx-x"></i></button>
+            <div class="modal-header">
+                <a href="#" class="logo">Car <span>Now</span></a>
+                <h2>Welcome <span>back</span></h2>
+                <p>Login to your account to continue</p>
+            </div>
+            <form class="modal-form" id="loginForm">
+                <div class="modal-input-group">
+                    <i class="bx bx-envelope"></i>
+                    <input type="email" placeholder="Email address" required>
+                </div>
+                <div class="modal-input-group">
+                    <i class="bx bx-lock-alt"></i>
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <div class="modal-options">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="#">Forgot password?</a>
+                </div>
+                <button type="submit" class="modal-btn">Login</button>
+            </form>
+            <p class="modal-switch">Don't have an account? <span id="goToSignup">Sign Up</span></p>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeSignup"><i class="bx bx-x"></i></button>
+            <div class="modal-header">
+                <a href="#" class="logo">Car <span>Now</span></a>
+                <h2>Create <span>Account</span></h2>
+                <p>Sign up and start renting today</p>
+            </div>
+            <form class="modal-form" id="signupForm">
+                <div class="modal-input-group">
+                    <i class="bx bx-user"></i>
+                    <input type="text" placeholder="Full name" required>
+                </div>
+                <div class="modal-input-group">
+                    <i class="bx bx-envelope"></i>
+                    <input type="email" placeholder="Email address" required>
+                </div>
+                <div class="modal-input-group">
+                    <i class="bx bx-lock-alt"></i>
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <div class="modal-input-group">
+                    <i class="bx bx-lock-alt"></i>
+                    <input type="password" placeholder="Confirm password" required>
+                </div>
+                <button type="submit" class="modal-btn">Create Account</button>
+            </form>
+            <p class="modal-switch">Already have an account? <span id="goToLogin">Login</span></p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

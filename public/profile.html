@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile & Bookings - CarNow</title>
+    <!-- Box Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Google Fonts Outfit -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap">
+    <!-- Profile CSS -->
+    <link rel="stylesheet" href="css/profile.css">
+    <script src="js/theme.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav container">
+            <a href="/" class="logo">Car <span>Now</span></a>
+            <div class="nav-right">
+                <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Dark Mode" title="Switch to Sport Night Mode">
+                    <i class="bx bx-moon"></i>
+                    <span class="theme-label">Night</span>
+                </button>
+                <a href="/" class="nav-link"><i class="bx bx-home-alt"></i> Home</a>
+                <a href="/#rentals" class="nav-link"><i class="bx bx-car"></i> Fleet</a>
+                <button id="profileLogoutBtn" class="logout-btn">
+                    <i class="bx bx-log-out"></i> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-container container">
+        <!-- User Welcome Card -->
+        <div class="user-profile-card">
+            <div class="profile-info-wrap">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div class="user-meta">
+                    <div class="user-tag-row">
+                        <span class="member-tag"><i class="bx bx-shield-quarter"></i> Verified Customer</span>
+                    </div>
+                    <h2 id="userNameDisplay">Welcome User</h2>
+                    <p id="userEmailDisplay"><i class="bx bx-envelope"></i> user@example.com</p>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <a href="/#rentals" class="rent-new-btn"><i class="bx bx-plus-circle"></i> Rent Another Car</a>
+            </div>
+        </div>
+
+        <!-- Stats Counter -->
+        <div class="profile-stats-grid">
+            <div class="p-stat-card">
+                <div class="p-stat-icon total"><i class="bx bx-calendar-check"></i></div>
+                <div>
+                    <h3 id="statTotalBookings" class="stat-number">0</h3>
+                    <span>Total Bookings</span>
+                </div>
+            </div>
+            <div class="p-stat-card">
+                <div class="p-stat-icon confirmed"><i class="bx bx-check-circle"></i></div>
+                <div>
+                    <h3 id="statConfirmedBookings" class="stat-number">0</h3>
+                    <span>Confirmed</span>
+                </div>
+            </div>
+            <div class="p-stat-card">
+                <div class="p-stat-icon pending"><i class="bx bx-time-five"></i></div>
+                <div>
+                    <h3 id="statPendingBookings" class="stat-number">0</h3>
+                    <span>Pending Approval</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bookings Section -->
+        <div class="bookings-section-card">
+            <div class="section-card-header">
+                <div>
+                    <h3>My Reservations &amp; Bookings</h3>
+                    <p>Track your rental request status, pickup dates, and confirmation updates in real time.</p>
+                </div>
+                <div class="filter-badges">
+                    <button class="b-filter-btn active" data-status="all">All</button>
+                    <button class="b-filter-btn" data-status="pending"><i class="bx bx-time"></i> Pending</button>
+                    <button class="b-filter-btn" data-status="confirmed"><i class="bx bx-check"></i> Confirmed</button>
+                    <button class="b-filter-btn" data-status="cancelled"><i class="bx bx-x"></i> Cancelled</button>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="bookingsLoading" class="loading-state">
+                <i class="bx bx-loader-alt bx-spin"></i>
+                <p>Loading your reservations...</p>
+            </div>
+
+            <!-- Bookings List Container -->
+            <div id="bookingsList" class="bookings-list-wrapper">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </main>
+
+    <script src="js/profile.js"></script>
+</body>
+</html>

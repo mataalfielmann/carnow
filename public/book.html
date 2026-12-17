@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Car - CarNow</title>
+    <!-- Box Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Google Fonts Outfit -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap">
+    <!-- Booking CSS -->
+    <link rel="stylesheet" href="css/book.css">
+    <script src="js/theme.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav container">
+            <a href="/" class="logo">Car <span>Now</span></a>
+            <div class="nav-right">
+                <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Dark Mode" title="Switch to Sport Night Mode">
+                    <i class="bx bx-moon"></i>
+                    <span class="theme-label">Night</span>
+                </button>
+                <a href="/profile" class="nav-link profile-link"><i class="bx bx-calendar-check"></i> My Bookings</a>
+                <a href="/" class="back-link"><i class="bx bx-left-arrow-alt"></i> Back to Cars</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="booking-container container">
+        <!-- Progress Stepper -->
+        <div class="booking-steps">
+            <div class="step done">
+                <div class="step-bubble"><i class="bx bx-car"></i></div>
+                <span>Choose Car</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step active">
+                <div class="step-bubble"><i class="bx bx-calendar"></i></div>
+                <span>Select Dates</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <div class="step-bubble"><i class="bx bx-check-circle"></i></div>
+                <span>Confirm</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <div class="step-bubble"><i class="bx bx-party"></i></div>
+                <span>Done</span>
+            </div>
+        </div>
+
+        <div class="booking-page-header">
+            <span>Reserve Online</span>
+            <h2>Book Your <span>Rental Car</span></h2>
+            <p>Select your dates and confirm your booking instantly.</p>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-state">
+            <i class="bx bx-loader-alt bx-spin"></i>
+            <p>Loading vehicle details...</p>
+        </div>
+
+        <!-- Booking Layout (Hidden initially until car loads) -->
+        <div id="bookingContent" class="booking-grid" style="display: none;">
+            
+            <!-- Left: Car Details Card -->
+            <div class="car-summary-card">
+                <div class="car-accent-stripe"></div>
+                <div class="car-card-inner">
+                    <div class="car-badge-row">
+                        <span class="car-category-badge" id="carCategory">Sedan</span>
+                        <span class="car-trans-badge" id="carTransmission"><i class="bx bx-cog"></i> Automatic</span>
+                    </div>
+                    <div class="car-img-wrapper">
+                        <img id="carImage" src="" alt="Car Image">
+                    </div>
+                    <div class="car-info-content">
+                        <h3 id="carTitle">Car Model</h3>
+                        <div class="daily-price-box">
+                            <span class="price-value" id="dailyRate">$0</span>
+                            <span class="price-period">/ day</span>
+                        </div>
+
+                        <div class="car-features-list">
+                            <div class="feature-item">
+                                <i class="bx bx-check-shield"></i>
+                                <span>Basic Collision Insurance included</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="bx bx-tachometer"></i>
+                                <span>Unlimited Kilometers / Miles</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="bx bx-revision"></i>
+                                <span>Free cancellation up to 48h before</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Booking Form -->
+            <div class="booking-form-card">
+                <div class="form-card-header">
+                    <h3>Rental Information</h3>
+                    <p>Choose your pick-up and return dates</p>
+                </div>
+
+                <form id="bookingForm">
+                    <input type="hidden" id="carIdInput">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pickupDate"><i class="bx bx-log-in-circle"></i> Pick-up Date</label>
+                            <input type="date" id="pickupDate" required>
+                            <span class="field-error" id="pickupDateError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="returnDate"><i class="bx bx-log-out-circle"></i> Return Date</label>
+                            <input type="date" id="returnDate" required>
+                            <span class="field-error" id="returnDateError"></span>
+                        </div>
+                    </div>
+
+                    <!-- Duration pill between dates -->
+                    <div class="duration-pill-row">
+                        <div class="duration-pill" id="durationPill">
+                            <i class="bx bx-time"></i>
+                            <span id="durationPillText">Select dates above</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pickupLocation"><i class="bx bx-map-pin"></i> Pick-up &amp; Return Location</label>
+                        <select id="pickupLocation">
+                            <option value="Berlin Central Station">Berlin Central Station</option>
+                            <option value="Berlin Brandenburg Airport (BER)">Berlin Brandenburg Airport (BER)</option>
+                            <option value="Frankfurt Airport (FRA)">Frankfurt Airport (FRA)</option>
+                            <option value="Munich Downtown Office">Munich Downtown Office</option>
+                            <option value="Hamburg City Center">Hamburg City Center</option>
+                        </select>
+                    </div>
+
+                    <!-- Live Calculation Summary -->
+                    <div class="pricing-summary">
+                        <div class="summary-line">
+                            <span>Duration</span>
+                            <strong id="summaryDays">1 day</strong>
+                        </div>
+                        <div class="summary-line">
+                            <span>Rate per day</span>
+                            <span id="summaryRate">$0</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-line total-line">
+                            <span>Total Estimated Price</span>
+                            <strong id="summaryTotal">$0</strong>
+                        </div>
+                    </div>
+
+                    <div id="bookingError" class="booking-error" style="display: none;"></div>
+
+                    <button type="submit" id="submitBookingBtn" class="book-now-btn">
+                        <i class="bx bx-check-circle"></i> Confirm Booking
+                    </button>
+                    <p class="terms-notice">
+                        <i class="bx bx-info-circle"></i> No instant payment required. Your reservation will be reviewed and confirmed by our team.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-card">
+            <div class="success-icon-wrap">
+                <i class="bx bx-check"></i>
+            </div>
+            <div class="booking-ref-badge" id="bookingRefBadge">Booking #—</div>
+            <h2>Booking <span>Requested!</span></h2>
+            <p>Your booking for <strong id="successCarName">Car</strong> has been submitted with status: <strong class="badge-pending">Pending Confirmation</strong>.</p>
+            <p class="modal-sub">You can track and manage all your bookings on your personal profile page.</p>
+            <div class="modal-actions">
+                <a href="/profile" class="primary-modal-btn"><i class="bx bx-calendar-check"></i> View My Bookings</a>
+                <a href="/" class="secondary-modal-btn">Return to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/book.js"></script>
+</body>
+</html>

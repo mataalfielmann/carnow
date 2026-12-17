@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarNow - Admin Dashboard</title>
+    <!-- Box Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Google Fonts Outfit -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap">
+    <!-- Link to Admin CSS -->
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/theme.js"></script>
+</head>
+<body class="admin-body" style="opacity: 0; transition: opacity 0.2s ease;">
+
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Admin App Layout -->
+    <div class="admin-layout">
+
+        <!-- ================= LEFT SIDEBAR ================= -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <!-- Sidebar Brand Header -->
+            <div class="sidebar-brand">
+                <a href="/" class="logo">
+                    Car <span>Now</span>
+                </a>
+                <span class="admin-badge">Admin</span>
+            </div>
+
+            <!-- Sidebar Navigation Menu -->
+            <div class="sidebar-menu-wrapper">
+                <div class="sidebar-section-title">Overview &amp; Manage</div>
+                <nav class="sidebar-nav">
+                    <button class="sidebar-nav-item active" id="tabBtnCars" data-tab="cars">
+                        <div class="nav-item-left">
+                            <i class="bx bx-car"></i>
+                            <span>Fleet Vehicles</span>
+                        </div>
+                        <span id="carsTabCount" class="sidebar-count-badge">0</span>
+                    </button>
+
+                    <button class="sidebar-nav-item" id="tabBtnBookings" data-tab="bookings">
+                        <div class="nav-item-left">
+                            <i class="bx bx-calendar-check"></i>
+                            <span>Customer Bookings</span>
+                        </div>
+                        <span id="pendingBookingsBadge" class="sidebar-count-badge pending" style="display: none;">0</span>
+                    </button>
+                </nav>
+
+                <!-- Quick Action Button in Sidebar -->
+                <div class="sidebar-action-box">
+                    <button class="sidebar-add-btn" id="sidebarAddCarBtn">
+                        <i class="bx bx-plus-circle"></i>
+                        <span>Add New Car</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sidebar Footer / Admin Account -->
+            <div class="sidebar-footer">
+                <div class="admin-user-card">
+                    <div class="admin-avatar">A</div>
+                    <div class="admin-user-info">
+                        <strong>CarNow Admin</strong>
+                        <span>admin@carnow.com</span>
+                    </div>
+                </div>
+                <div class="sidebar-footer-links">
+                    <a href="/" class="sidebar-footer-btn" title="View Public Website">
+                        <i class="bx bx-globe"></i> Website
+                    </a>
+                    <button id="adminLogoutBtn" class="sidebar-footer-btn logout" title="Sign Out">
+                        <i class="bx bx-log-out"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Sidebar Mobile Overlay Backing -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- ================= MAIN CONTENT AREA ================= -->
+        <div class="admin-main-wrap">
+            <!-- Top Bar -->
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle Sidebar">
+                        <i class="bx bx-menu"></i>
+                    </button>
+                    <div class="topbar-title-wrap">
+                        <h1 id="topbarPageTitle">Fleet Vehicles Management</h1>
+                        <span class="topbar-subtitle">Control and monitor your fleet and customer rental reservations</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Dark Mode" title="Switch to Sport Night Mode">
+                        <i class="bx bx-moon"></i>
+                        <span class="theme-label">Night</span>
+                    </button>
+                    <button id="adminRefreshBtn" class="topbar-refresh-btn" title="Refresh bookings and fleet data">
+                        <i class="bx bx-refresh"></i> <span>Refresh</span>
+                    </button>
+                    <div class="system-status-pill">
+                        <span class="status-dot"></span> System Live
+                    </div>
+                    <a href="/" class="topbar-view-site-btn">
+                        <i class="bx bx-arrow-back"></i> View Site
+                    </a>
+                </div>
+            </header>
+
+            <!-- Main Scrollable Dashboard Content -->
+            <main class="admin-content-inner">
+
+                <!-- ================= SECTION 1: CARS MANAGEMENT ================= -->
+                <div id="sectionCars" class="admin-section active">
+                    <div class="dashboard-header">
+                        <div>
+                            <h2>Rental Fleet Overview</h2>
+                            <p>Add new vehicles, update prices, or remove cars from your database.</p>
+                        </div>
+                        <button class="add-btn" id="openAddModalBtn">
+                            <i class="bx bx-plus"></i> Add New Car
+                        </button>
+                    </div>
+
+                    <!-- Stats Overview -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="bx bx-car"></i></div>
+                            <div>
+                                <h3 id="totalCarsCount">0</h3>
+                                <span>Total Fleet Vehicles</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="bx bx-dollar-circle"></i></div>
+                            <div>
+                                <h3 id="avgPrice">$0</h3>
+                                <span>Average Daily Rate</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rentals Table / Grid View -->
+                    <div class="rentals-table-card">
+                        <div class="card-top" style="flex-wrap: wrap; gap: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                                <h3>Fleet Vehicles</h3>
+                                <div class="category-filter-bar" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                    <button class="cat-filter-btn active" data-filter="all">All</button>
+                                    <button class="cat-filter-btn" data-filter="Sedan">Sedan</button>
+                                    <button class="cat-filter-btn" data-filter="SUV">SUV</button>
+                                    <button class="cat-filter-btn" data-filter="Kombi">Kombi</button>
+                                    <button class="cat-filter-btn" data-filter="Cabrio">Cabrio</button>
+                                    <button class="cat-filter-btn" data-filter="Coupe">Coupe</button>
+                                </div>
+                            </div>
+                            <span id="rentalStatusCount">Showing 0 cars</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Car</th>
+                                        <th>Category</th>
+                                        <th>Transmission</th>
+                                        <th>Daily Rate</th>
+                                        <th>Image Preview</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rentalTableBody">
+                                    <!-- Loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= SECTION 2: BOOKINGS MANAGEMENT ================= -->
+                <div id="sectionBookings" class="admin-section" style="display: none;">
+                    <div class="dashboard-header">
+                        <div>
+                            <h2>Customer Bookings &amp; Reservations</h2>
+                            <p>Review customer booking requests, confirm dates, or cancel with a reason.</p>
+                        </div>
+                        <button class="refresh-bookings-btn" id="refreshBookingsBtn" title="Fetch latest bookings">
+                            <i class="bx bx-refresh"></i> Refresh Bookings
+                        </button>
+                    </div>
+
+                    <!-- Pending Attention Banner -->
+                    <div id="pendingAttentionBanner" class="attention-banner" style="display: none;">
+                        <div class="attention-icon"><i class="bx bx-bell"></i></div>
+                        <div class="attention-text">
+                            <strong id="pendingBannerCount">0 Pending Reservations</strong>
+                            <span>These requests are awaiting your review and approval. Confirm or cancel them below.</span>
+                        </div>
+                    </div>
+
+                    <!-- Booking Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon pending-icon"><i class="bx bx-time-five"></i></div>
+                            <div>
+                                <h3 id="statPendingCount">0</h3>
+                                <span>Pending Approval</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon confirmed-icon"><i class="bx bx-check-circle"></i></div>
+                            <div>
+                                <h3 id="statConfirmedCount">0</h3>
+                                <span>Confirmed Rentals</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="bx bx-calendar-check"></i></div>
+                            <div>
+                                <h3 id="statTotalCount">0</h3>
+                                <span>Total Bookings</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="bx bx-wallet"></i></div>
+                            <div>
+                                <h3 id="statRevenue">$0</h3>
+                                <span>Confirmed Revenue</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bookings Table Card -->
+                    <div class="rentals-table-card">
+                        <div class="card-top" style="flex-wrap: wrap; gap: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                                <h3>All Reservations</h3>
+                                <div class="category-filter-bar" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                    <button class="booking-filter-btn active" data-filter="all">All</button>
+                                    <button class="booking-filter-btn" data-filter="pending"><i class="bx bx-time"></i> Pending</button>
+                                    <button class="booking-filter-btn" data-filter="confirmed"><i class="bx bx-check"></i> Confirmed</button>
+                                    <button class="booking-filter-btn" data-filter="cancelled"><i class="bx bx-x"></i> Cancelled</button>
+                                </div>
+                            </div>
+                            <span id="bookingsStatusCount">Showing 0 bookings</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Customer</th>
+                                        <th>Car</th>
+                                        <th>Rental Period</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bookingsTableBody">
+                                    <!-- Loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal for Add / Edit Car -->
+    <div class="modal-overlay" id="carModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeCarModal"><i class="bx bx-x"></i></button>
+            <div class="modal-header">
+                <h2 id="modalTitle">Add <span>Car</span></h2>
+                <p id="modalSubtitle">Add a new car to the rental database</p>
+            </div>
+
+            <form class="modal-form" id="carForm">
+                <input type="hidden" id="carId">
+                
+                <div class="form-group">
+                    <label>Car Name / Model</label>
+                    <div class="modal-input-group">
+                        <i class="bx bx-car"></i>
+                        <input type="text" id="carTitle" placeholder="e.g. Porsche Panamera Turbo" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Category / Body Type</label>
+                    <div class="modal-input-group">
+                        <i class="bx bx-purchase-tag"></i>
+                        <select id="carType" required style="width: 100%; border: none; outline: none; padding: 10px 0; font-size: 0.9rem; color: var(--text-color); background: transparent; cursor: pointer;">
+                            <option value="" disabled selected>Select Category</option>
+                            <option value="Sedan">Sedan</option>
+                            <option value="SUV">SUV</option>
+                            <option value="Kombi">Kombi</option>
+                            <option value="Cabrio">Cabrio</option>
+                            <option value="Coupe">Coupe</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Transmission</label>
+                    <div class="modal-input-group">
+                        <i class="bx bx-cog"></i>
+                        <input type="text" id="carTransmission" placeholder="e.g. Automatic or Manual" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Daily Price ($)</label>
+                    <div class="modal-input-group">
+                        <i class="bx bx-dollar"></i>
+                        <input type="number" id="carPrice" placeholder="e.g. 299" step="any" min="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Car Image (Upload File or Enter URL)</label>
+                    <div class="image-upload-wrapper">
+                        <label for="carImageFile" class="file-upload-label">
+                            <i class="bx bx-cloud-upload"></i>
+                            <span id="uploadStatusText">Choose image from device</span>
+                        </label>
+                        <input type="file" id="carImageFile" accept="image/*" style="display: none;">
+                    </div>
+                    <div class="image-preview-box" id="imagePreviewBox" style="display: none; margin-top: 10px; text-align: center;">
+                        <img id="imagePreviewImg" src="" alt="Preview" style="max-height: 100px; max-width: 100%; border-radius: 6px; object-fit: contain; border: 1px solid var(--border-color); padding: 4px; background: #F8FAFC;">
+                    </div>
+                    <div class="or-divider" style="text-align: center; font-size: 0.75rem; color: var(--container-color); margin: 8px 0;">— OR ENTER PATH / URL —</div>
+                    <div class="modal-input-group">
+                        <i class="bx bx-link"></i>
+                        <input type="text" id="carImage" placeholder="e.g. images/rental-1.png">
+                    </div>
+                </div>
+
+                <button type="submit" class="modal-btn" id="saveCarBtn">Save Car</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Cancelling Booking with Reason -->
+    <div class="modal-overlay" id="cancelBookingModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeCancelModal"><i class="bx bx-x"></i></button>
+            <div class="modal-header">
+                <h2>Cancel <span>Reservation</span></h2>
+                <p id="cancelModalSubtitle">Please provide a reason to inform the customer</p>
+            </div>
+
+            <form class="modal-form" id="cancelBookingForm">
+                <input type="hidden" id="cancelBookingId">
+
+                <div class="form-group">
+                    <label>Quick Presets</label>
+                    <div class="reason-chips">
+                        <button type="button" class="reason-chip" data-reason="Vehicle undergoing scheduled maintenance">Vehicle Maintenance</button>
+                        <button type="button" class="reason-chip" data-reason="Requested dates unavailable / vehicle fully booked">Fully Booked</button>
+                        <button type="button" class="reason-chip" data-reason="Cancelled upon customer phone request">Customer Request</button>
+                        <button type="button" class="reason-chip" data-reason="Driver requirements not met">Driver Requirements</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Cancellation Reason</label>
+                    <div class="modal-input-group">
+                        <i class="bx bx-message-square-detail"></i>
+                        <input type="text" id="cancelReasonInput" placeholder="Select a preset above or type custom reason..." required>
+                    </div>
+                </div>
+
+                <button type="submit" class="modal-btn" style="background: var(--main-color);">
+                    <i class="bx bx-x-circle"></i> Confirm Cancellation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
